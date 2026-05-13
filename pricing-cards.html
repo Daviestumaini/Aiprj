@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing cards</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f5f5f5;
+    }
+
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .pricing {
+      width: 300px;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 8px;
+    }
+
+    .price {
+      font-size: 18px;
+      color: green;
+      margin: 0 0 12px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .features li {
+      padding: 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <div class="pricing-grid" id="pricing-root"></div>
+
+  <script>
+    /**
+     * Builds a pricing card as a DOM subtree with shared CSS classes.
+     *
+     * @param {string} title - Plan name shown as the card heading.
+     * @param {string} price - Price line (e.g. billing period text is included by the caller).
+     * @param {string[]} features - Bullet lines; each entry becomes one list item.
+     * @param {string} [ctaLabel="Start Trial"] - Visible label on the call-to-action button.
+     * @returns {HTMLDivElement} Root element with class `pricing` containing title, price, list, and button.
+     */
+    function PricingCard(title, price, features, ctaLabel) {
+      var label = ctaLabel === undefined || ctaLabel === null ? 'Start Trial' : String(ctaLabel);
+
+      var root = document.createElement('div');
+      root.className = 'pricing';
+
+      var heading = document.createElement('h2');
+      heading.className = 'title';
+      heading.textContent = title;
+
+      var priceEl = document.createElement('p');
+      priceEl.className = 'price';
+      priceEl.textContent = price;
+
+      var list = document.createElement('ul');
+      list.className = 'features';
+      for (var i = 0; i < features.length; i++) {
+        var li = document.createElement('li');
+        li.textContent = features[i];
+        list.appendChild(li);
+      }
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = label;
+      button.setAttribute('aria-label', label + ' for ' + title + ' plan');
+
+      root.appendChild(heading);
+      root.appendChild(priceEl);
+      root.appendChild(list);
+      root.appendChild(button);
+
+      return root;
+    }
+
+    var container = document.getElementById('pricing-root');
+
+    var plans = [
+      {
+        title: 'Basic',
+        price: '$9.99 /month',
+        features: ['1 GB Storage', 'Basic Support', 'All Core Features']
+      },
+      {
+        title: 'Pro',
+        price: '$29.99 /month',
+        features: ['50 GB Storage', 'Priority Support', 'All Core Features', 'API Access']
+      },
+      {
+        title: 'Enterprise',
+        price: 'Contact us',
+        features: ['Unlimited Storage', 'Dedicated Support', 'SLA', 'Custom Integrations', 'SSO']
+      }
+    ];
+
+    for (var p = 0; p < plans.length; p++) {
+      var plan = plans[p];
+      var card =
+        plan.title === 'Enterprise'
+          ? PricingCard(plan.title, plan.price, plan.features, 'Contact sales')
+          : PricingCard(plan.title, plan.price, plan.features);
+      container.appendChild(card);
+    }
+  </script>
+</body>
+</html>
